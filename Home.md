@@ -76,3 +76,18 @@ Les modèles **Fabrique Abstraite** et **Visiteur** se complètent parfaitement 
 - Le **Visiteur** permet d’ajouter des comportements extensibles aux objets sans modifier leur structure.  
 
 Ensemble, ces modèles renforcent la **modularité**, la **maintenabilité** et l’**extensibilité** du système, rendant le code plus robuste face aux changements et évolutions futures.
+
+### **Cependant**, 
+il demeure certains point de tension entre les deux :
+
+- Couplage aux types concrets :
+
+Le modèle Visiteur repose souvent sur une connaissance détaillée des types concrets dans une hiérarchie (grâce à la surcharge des méthodes visit). Cela va à l'encontre de l'idée centrale de Fabrique Abstraite, qui cherche à éviter de révéler les types concrets et à travailler uniquement avec des interfaces ou des abstractions.
+
+- Dépendance aux familles d'objets :
+
+Une Fabrique Abstraite est généralement conçue pour produire des objets qui partagent des caractéristiques ou appartiennent à une famille homogène. Mais le modèle Visiteur peut nécessiter des comportements qui traversent plusieurs familles ou catégories d'objets, rendant difficile l'intégration des deux modèles.
+
+- Rigidité dans l'extension :
+
+Si vous ajoutez de nouveaux types d'objets à la famille produite par la Fabrique Abstraite, vous devrez probablement aussi modifier le Visiteur pour gérer ces nouveaux types. Cela crée une dépendance supplémentaire et peut introduire de la complexité
