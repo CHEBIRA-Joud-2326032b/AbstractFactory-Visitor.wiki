@@ -27,7 +27,95 @@ Elle est idéale pour générer des familles d'objets cohérents dans des systè
 ### **Exemple d’utilisation**
 Dans un **jeu vidéo**, vous pourriez avoir plusieurs thèmes, comme :  
 - **Médiéval** (chevaliers, arc)  
-- **Futuriste** (robots, blaster)  
+- **Futuriste** (robots, blaster)
+  
+//Produit Abstrait
+
+    interface Character {
+
+    void attack();
+
+    }
+
+    interface Weapon {
+
+    void fire();
+
+    }
+
+//Produit Concret : Medieval
+
+    class Knight implements Character {
+
+    public void attack() { System.out.println("Le chevalier attaque avec un arc !"); }
+
+    }
+
+    class Bow implements Weapon {
+
+    public void fire() { System.out.println("L'arc transperce l'ennemi !"); }
+
+    }
+
+//Produit Concret : Futuriste
+
+    class Robot implements Character {
+
+    public void attack() { System.out.println("Le robot attaque avec un blaster !"); }
+
+    }
+
+    class Blaster implements Weapon {
+
+    public void fire() { System.out.println("Le blaster tire une rafale d'énergie !"); }
+
+    }
+
+// Fabrique abstraite
+
+    interface AbstractFactory {
+
+    Character createCharacter();
+
+    Weapon createWeapon();
+
+    }
+
+// Fabrique concrète : Médiéval
+
+    class MedievalFactory implements AbstractFactory {
+
+    public Character createCharacter() { return new Knight(); }
+
+    public Weapon createWeapon() { return new Bow(); }
+
+    }
+
+// Fabrique concrète : Futuriste
+
+    class FuturisticFactory implements AbstractFactory {
+
+    public Character createCharacter() { return new Robot(); }
+
+    public Weapon createWeapon() { return new Blaster(); }
+
+    }
+
+    public class Game {
+
+    public static void main(String[] args) {
+
+        AbstractFactory factory = new MedievalFactory();
+
+        Character hero = factory.createCharacter();
+
+        Weapon weapon = factory.createWeapon();
+
+        hero.attack();
+
+        weapon.fire();
+    }
+    }
 
 Avec une Fabrique Abstraite, vous pouvez créer des objets spécifiques à chaque thème sans modifier la logique principale. Changer le thème revient simplement à utiliser une Fabrique Concrète différente.
 
